@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reminders of the Week Banner</title>
+  <style>
+    :root {
+      /* Paleta inspirada en tu captura (Modo Claro) */
+      --green-title: #44825b;
+      --green-muted: #5f9473;
+      --box-bg: #e7f0ea;
+      --bar-track: rgba(68, 130, 91, 0.16);
+      --bar-fill: #44825b;
+      --border-line: rgba(68, 130, 91, 0.15);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* Adaptación automática para Notion Dark Mode */
+        --green-title: #7bc296;
+        --green-muted: #8fc9a5;
+        --box-bg: rgba(123, 194, 150, 0.12);
+        --bar-track: rgba(123, 194, 150, 0.18);
+        --bar-fill: #7bc296;
+        --border-line: rgba(123, 194, 150, 0.15);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .banner-wrapper {
+      width: 100%;
+      padding: 8px 4px 12px 4px;
+      border-bottom: 1px solid var(--border-line);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Encabezado estilo Notion Serif Italic */
+    .header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+      font-family: Lyon-Text, Georgia, YuMincho, "Yu Mincho", "Hiragino Mincho ProN", serif;
+      color: var(--green-title);
+    }
+
+    .main-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      font-style: italic;
+      letter-spacing: -0.01em;
+    }
+
+    .meta-badge {
+      font-size: 1.25rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--green-muted);
+    }
+
+    /* Recuadro redondeado estilo Callout de tu imagen */
+    .progress-card {
+      width: 100%;
+      background-color: var(--box-bg);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    .progress-info {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--green-title);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--bar-track);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--bar-fill);
+      border-radius: 999px;
+      transition: width 0.6s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="banner-wrapper">
+    <div class="header-row">
+      <span class="main-title">Reminders of the week</span>
+      <span class="meta-badge" id="month-quarter">[November · Q4]</span>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-info">
+        <span>2027 Year Progress</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateBanner() {
+      const now = new Date();
+
+      // 1. Mes actual en inglés (ej. November) y Quarter (Q1-Q4)
+      const monthName = now.toLocaleDateString("en-US", { month: "long" });
+      const quarter = Math.floor(now.getMonth() / 3) + 1;
+      document.getElementById("month-quarter").textContent = `[${monthName} · Q${quarter}]`;
+
+      // 2. Progreso del año 2027 en tiempo real
+      const start2027 = new Date(2027, 0, 1, 0, 0, 0).getTime(); // 1 Ene 2027
+      const end2027 = new Date(2028, 0, 1, 0, 0, 0).getTime();   // 1 Ene 2028
+      const currentTime = now.getTime();
+
+      let percentage = 0;
+      if (currentTime >= end2027) {
+        percentage = 100;
+      } else if (currentTime > start2027) {
+        percentage = ((currentTime - start2027) / (end2027 - start2027)) * 100;
+      }
+
+      const formattedPercent = percentage.toFixed(1).replace(".0", "") + "%";
+      document.getElementById("progress-percent").textContent = formattedPercent;
+      document.getElementById("progress-fill").style.width = percentage + "%";
+    }
+
+    updateBanner();
+    setInterval(updateBanner, 60000);
+  </script>
+
+</body>
+</html>
