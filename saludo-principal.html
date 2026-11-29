@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Widget Notion 2027</title>
+  <style>
+    :root {
+      /* Colores modo claro (Notion Light) */
+      --text-primary: #37352f;
+      --text-secondary: #787774;
+      --bar-bg: rgba(55, 53, 47, 0.12);
+      --bar-fill: #37352f;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* Colores modo oscuro (Notion Dark) */
+        --text-primary: #ebebeb;
+        --text-secondary: #9b9b9b;
+        --bar-bg: rgba(255, 255, 255, 0.14);
+        --bar-fill: #ebebeb;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .widget-container {
+      width: 100%;
+      max-width: 520px;
+      padding: 16px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .greeting {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .date {
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: var(--text-secondary);
+      text-transform: capitalize;
+    }
+
+    .progress-section {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background-color: var(--bar-bg);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--bar-fill);
+      border-radius: 999px;
+      transition: width 0.6s ease-out;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="widget-container">
+    <div>
+      <div class="greeting" id="greeting">Hola</div>
+      <div class="date" id="current-date">Cargando fecha...</div>
+    </div>
+
+    <div class="progress-section">
+      <div class="progress-header">
+        <span>Progreso 2027</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function updateWidget() {
+      const now = new Date();
+
+      // 1. Saludo dinámico según la hora
+      const hour = now.getHours();
+      let greetingText = "Buenas noches";
+      if (hour >= 5 && hour < 12) {
+        greetingText = "Buenos días";
+      } else if (hour >= 12 && hour < 20) {
+        greetingText = "Buenas tardes";
+      }
+      document.getElementById("greeting").textContent = greetingText;
+
+      // 2. Fecha actual en español
+      const options = {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      };
+      const formattedDate = now.toLocaleDateString("es-ES", options);
+      document.getElementById("current-date").textContent = formattedDate;
+
+      // 3. Progreso del año 2027
+      const start2027 = new Date(2027, 0, 1, 0, 0, 0).getTime(); // 1 de enero 2027
+      const end2027 = new Date(2028, 0, 1, 0, 0, 0).getTime();   // 1 de enero 2028
+      const currentTime = now.getTime();
+
+      let percentage = 0;
+      if (currentTime >= end2027) {
+        percentage = 100;
+      } else if (currentTime > start2027) {
+        percentage = ((currentTime - start2027) / (end2027 - start2027)) * 100;
+      }
+
+      const displayPercent = percentage.toFixed(1).replace(".0", "") + "%";
+      document.getElementById("progress-percent").textContent = displayPercent;
+      document.getElementById("progress-fill").style.width = percentage + "%";
+    }
+
+    // Ejecutar al cargar y actualizar cada minuto
+    updateWidget();
+    setInterval(updateWidget, 60000);
+  </script>
+
+</body>
+</html>
