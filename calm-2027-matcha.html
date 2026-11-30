@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calm 2027 Matcha Banner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Paleta Verde Matcha (Modo Claro) */
+      --bg-gradient: linear-gradient(135deg, #f5f8f2 0%, #e7efe0 100%);
+      --border-color: #c5d6b8;
+      --matcha-deep: #466638;
+      --matcha-medium: #628750;
+      --matcha-leaf: #86a873;
+      --matcha-leaf-light: #a5c294;
+      --text-body: #2c3527;
+      --text-muted: #697562;
+      --divider-color: rgba(98, 135, 80, 0.28);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* Paleta Verde Matcha (Modo Oscuro Notion) */
+        --bg-gradient: linear-gradient(135deg, #1d241a 0%, #242e20 100%);
+        --border-color: #3a4a33;
+        --matcha-deep: #9ec48b;
+        --matcha-medium: #86b072;
+        --matcha-leaf: #688f56;
+        --matcha-leaf-light: #4f7040;
+        --text-body: #e3eadf;
+        --text-muted: #9aa893;
+        --divider-color: rgba(158, 196, 139, 0.25);
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      overflow: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .matcha-card {
+      position: relative;
+      width: 100%;
+      max-width: 1120px;
+      background: var(--bg-gradient);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 26px 56px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 36px;
+      overflow: hidden;
+    }
+
+    /* Ilustraciones botánicas SVG */
+    .botanical-left {
+      position: absolute;
+      bottom: -6px;
+      left: 14px;
+      width: 68px;
+      height: 68px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .botanical-right {
+      position: absolute;
+      top: -8px;
+      right: 18px;
+      width: 82px;
+      height: 140px;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    /* Tipografías */
+    .kicker {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--matcha-deep);
+      margin-bottom: 6px;
+    }
+
+    .left-col .main-heading {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 2.05rem;
+      line-height: 1.15;
+      color: var(--matcha-deep);
+      margin-bottom: 8px;
+    }
+
+    .live-meta {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub-quote {
+      font-family: 'Newsreader', Georgia, serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--text-body);
+      line-height: 1.4;
+    }
+
+    /* Separador vertical con rombo central */
+    .divider {
+      position: relative;
+      width: 1px;
+      height: 88px;
+      background-color: var(--divider-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .divider-diamond {
+      width: 7px;
+      height: 7px;
+      background-color: var(--matcha-medium);
+      transform: rotate(45deg);
+      border-radius: 1px;
+    }
+
+    /* Columna derecha */
+    .right-col .body-copy {
+      font-family: 'Newsreader', Georgia, serif;
+      font-size: 1.08rem;
+      line-height: 1.42;
+      color: var(--text-body);
+      margin-bottom: 10px;
+      max-width: 380px;
+    }
+
+    .right-col .body-copy em {
+      font-style: italic;
+      color: var(--matcha-deep);
+      font-weight: 500;
+    }
+
+    .action-hint {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Responsivo para pantallas estrechas o columnas de Notion */
+    @media (max-width: 740px) {
+      .matcha-card {
+        grid-template-columns: 1fr;
+        padding: 22px 26px;
+        gap: 18px;
+      }
+      .divider {
+        width: 100%;
+        height: 1px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="matcha-card">
+    <!-- Rama botánica inferior izquierda -->
+    <svg class="botanical-left" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M8 74C22 56 36 40 52 24" stroke="var(--matcha-medium)" stroke-width="1.6" stroke-linecap="round"/>
+      <ellipse cx="22" cy="68" rx="9" ry="4" transform="rotate(12 22 68)" fill="var(--matcha-leaf)"/>
+      <ellipse cx="25" cy="49" rx="8" ry="3.8" transform="rotate(-48 25 49)" fill="var(--matcha-leaf)"/>
+      <ellipse cx="38" cy="48" rx="9" ry="4" transform="rotate(8 38 48)" fill="var(--matcha-leaf)"/>
+      <ellipse cx="47" cy="29" rx="8" ry="3.5" transform="rotate(-42 47 29)" fill="var(--matcha-leaf-light)"/>
+    </svg>
+
+    <!-- Columna Izquierda -->
+    <div class="left-col">
+      <div class="kicker" id="greeting-kicker">GOOD EVENING, YOU</div>
+      <h1 class="main-heading">Welcome to your calm 2027.</h1>
+      <div class="live-meta" id="live-meta">Loading date & time...</div>
+      <p class="sub-quote" id="daily-prompt">Lay out tomorrow’s first step so morning-you can start easy.</p>
+    </div>
+
+    <!-- Separador Central -->
+    <div class="divider">
+      <div class="divider-diamond"></div>
+    </div>
+
+    <!-- Columna Derecha -->
+    <div class="right-col">
+      <div class="kicker">WHEN YOU'RE READY</div>
+      <p class="body-copy">
+        Your whole year in one calm place. Meals, money, reading, workouts and travel live in <em>2027 Life Planner Pro</em>.
+      </p>
+      <div class="action-hint">Tap anywhere to take a look ›</div>
+    </div>
+
+    <!-- Rama botánica superior derecha -->
+    <svg class="botanical-right" viewBox="0 0 90 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M16 4C34 46 52 92 72 138" stroke="var(--matcha-medium)" stroke-width="1.8" stroke-linecap="round"/>
+      <ellipse cx="32" cy="14" rx="12" ry="5" transform="rotate(14 32 14)" fill="var(--matcha-leaf)"/>
+      <ellipse cx="18" cy="22" rx="12" ry="5" transform="rotate(78 18 22)" fill="var(--matcha-leaf)"/>
+      <ellipse cx="52" cy="54" rx="13" ry="5.2" transform="rotate(16 52 54)" fill="var(--matcha-leaf)"/>
+      <ellipse cx="34" cy="62" rx="12" ry="5" transform="rotate(82 34 62)" fill="var(--matcha-leaf)"/>
+      <ellipse cx="53" cy="96" rx="12" ry="4.8" transform="rotate(84 53 96)" fill="var(--matcha-leaf)"/>
+      <circle cx="51" cy="78" r="3.5" fill="var(--matcha-deep)"/>
+    </svg>
+  </div>
+
+  <script>
+    function updateMatchaWidget() {
+      const now = new Date();
+      const hour = now.getHours();
+
+      // 1. Saludo y frase según momento del día
+      let kicker = "GOOD EVENING, YOU";
+      let prompt = "Lay out tomorrow’s first step so morning-you can start easy.";
+
+      if (hour >= 5 && hour < 12) {
+        kicker = "GOOD MORNING, YOU";
+        prompt = "Take a slow breath and choose one intention that matters today.";
+      } else if (hour >= 12 && hour < 18) {
+        kicker = "GOOD AFTERNOON, YOU";
+        prompt = "Pause for a moment, reset your pace, and focus on what’s next.";
+      }
+
+      document.getElementById("greeting-kicker").textContent = kicker;
+      document.getElementById("daily-prompt").textContent = prompt;
+
+      // 2. Fecha y hora actual (ej. Sunday, November 29 · 7:37 pm)
+      const datePart = now.toLocaleDateString("en-US", {
+        weekday: "long",
+        month: "long",
+        day: "numeric"
+      });
+
+      const timePart = now.toLocaleTimeString("en-US", {
+        hour: "numeric",
+        minute: "2-digit",
+        hour12: true
+      }).toLowerCase();
+
+      // 3. Días restantes hasta 2027 (o progreso si ya es 2027)
+      const start2027 = new Date(2027, 0, 1, 0, 0, 0);
+      const end2027 = new Date(2028, 0, 1, 0, 0, 0);
+      const msPerDay = 1000 * 60 * 60 * 24;
+
+      let statusText = "";
+      if (now < start2027) {
+        const daysLeft = Math.ceil((start2027 - now) / msPerDay);
+        statusText = `${daysLeft} days until 2027`;
+      } else if (now < end2027) {
+        const dayOfYear = Math.floor((now - start2027) / msPerDay) + 1;
+        statusText = `Day ${dayOfYear} of 2027`;
+      } else {
+        statusText = `2027 complete`;
+      }
+
+      document.getElementById("live-meta").textContent = `${datePart} · ${timePart} · ${statusText}`;
+    }
+
+    updateMatchaWidget();
+    setInterval(updateMatchaWidget, 15000);
+  </script>
+
+</body>
+</html>
